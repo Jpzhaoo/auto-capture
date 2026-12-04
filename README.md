@@ -2,7 +2,7 @@
 
 一键截取整个网页（包括需要滚动的部分）为图片或PDF的Chrome浏览器扩展。
 
-[![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-blue?logo=google-chrome)](https://github.com/yourusername/auto-capture)
+[![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-blue?logo=google-chrome)](https://github.com/Jpzhaoo/auto-capture)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-green)](https://developer.chrome.com/docs/extensions/mv3/intro/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -22,7 +22,7 @@
 
 1. **克隆或下载项目**
    ```bash
-   git clone https://github.com/yourusername/auto-capture.git
+   git clone https://github.com/Jpzhaoo/auto-capture.git
    cd auto-capture
    ```
 
@@ -151,7 +151,7 @@ const numScreenshots = Math.ceil(fullHeight / stepHeight);
 
 ```bash
 # 克隆仓库
-git clone https://github.com/yourusername/auto-capture.git
+git clone https://github.com/Jpzhaoo/auto-capture.git
 cd auto-capture
 
 # 修改代码
@@ -196,8 +196,8 @@ cd auto-capture
 
 如有问题或建议，请通过以下方式联系：
 
-- 提交 [Issue](https://github.com/yourusername/auto-capture/issues)
-- 发起 [Discussion](https://github.com/yourusername/auto-capture/discussions)
+- 提交 [Issue](https://github.com/Jpzhaoo/auto-capture/issues)
+- 发起 [Discussion](https://github.com/Jpzhaoo/auto-capture/discussions)
 
 ---
 
