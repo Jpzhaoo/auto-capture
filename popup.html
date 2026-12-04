@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网页全屏截图</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📸 网页截图</h1>
+
+    <div class="format-selector">
+      <label class="format-option">
+        <input type="radio" name="format" value="png" checked>
+        <span class="format-label">
+          <span class="format-icon">🖼️</span>
+          <span class="format-text">PNG图片</span>
+        </span>
+      </label>
+      <label class="format-option">
+        <input type="radio" name="format" value="jpeg">
+        <span class="format-label">
+          <span class="format-icon">📷</span>
+          <span class="format-text">JPEG图片</span>
+        </span>
+      </label>
+      <label class="format-option">
+        <input type="radio" name="format" value="pdf">
+        <span class="format-label">
+          <span class="format-icon">📄</span>
+          <span class="format-text">PDF文档</span>
+        </span>
+      </label>
+    </div>
+
+    <button id="captureBtn" class="capture-btn">
+      <span class="btn-text">截取整个网页</span>
+    </button>
+    <div id="status" class="status"></div>
+    <div id="progress" class="progress-bar" style="display: none;">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+  </div>
+  <script src="jspdf.umd.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

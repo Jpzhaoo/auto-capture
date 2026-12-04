@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图标生成器</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .icons {
+      display: flex;
+      gap: 30px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .icon-item {
+      text-align: center;
+    }
+    canvas {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #5568d3;
+    }
+    .info {
+      background: #e3f2fd;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+      color: #1976d2;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📸 插件图标生成器</h1>
+    <p>点击下方按钮下载生成的图标，然后将它们保存到 <code>icons/</code> 目录</p>
+
+    <div class="icons">
+      <div class="icon-item">
+        <canvas id="icon16" width="16" height="16"></canvas>
+        <button onclick="downloadIcon('icon16', 'icon16.png')">下载 16x16</button>
+      </div>
+      <div class="icon-item">
+        <canvas id="icon48" width="48" height="48"></canvas>
+        <button onclick="downloadIcon('icon48', 'icon48.png')">下载 48x48</button>
+      </div>
+      <div class="icon-item">
+        <canvas id="icon128" width="128" height="128"></canvas>
+        <button onclick="downloadIcon('icon128', 'icon128.png')">下载 128x128</button>
+      </div>
+    </div>
+
+    <div class="info">
+      <strong>使用说明：</strong>
+      <ol>
+        <li>点击每个"下载"按钮保存对应尺寸的图标</li>
+        <li>将下载的图标文件保存到插件的 <code>icons/</code> 目录</li>
+        <li>确保文件名分别为：icon16.png, icon48.png, icon128.png</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    // 绘制图标的函数
+    function drawIcon(canvas) {
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const scale = size / 128; // 基于128的缩放比例
+
+      // 清空画布
+      ctx.clearRect(0, 0, size, size);
+
+      // 背景渐变
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#667eea');
+      gradient.addColorStop(1, '#764ba2');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+
+      // 绘制相机图标
+      ctx.fillStyle = 'white';
+
+      // 相机主体
+      const bodyX = size * 0.2;
+      const bodyY = size * 0.35;
+      const bodyW = size * 0.6;
+      const bodyH = size * 0.45;
+      const radius = size * 0.08;
+
+      ctx.beginPath();
+      ctx.moveTo(bodyX + radius, bodyY);
+      ctx.lineTo(bodyX + bodyW - radius, bodyY);
+      ctx.quadraticCurveTo(bodyX + bodyW, bodyY, bodyX + bodyW, bodyY + radius);
+      ctx.lineTo(bodyX + bodyW, bodyY + bodyH - radius);
+      ctx.quadraticCurveTo(bodyX + bodyW, bodyY + bodyH, bodyX + bodyW - radius, bodyY + bodyH);
+      ctx.lineTo(bodyX + radius, bodyY + bodyH);
+      ctx.quadraticCurveTo(bodyX, bodyY + bodyH, bodyX, bodyY + bodyH - radius);
+      ctx.lineTo(bodyX, bodyY + radius);
+      ctx.quadraticCurveTo(bodyX, bodyY, bodyX + radius, bodyY);
+      ctx.closePath();
+      ctx.fill();
+
+      // 相机顶部凸起
+      const topX = size * 0.35;
+      const topY = size * 0.25;
+      const topW = size * 0.3;
+      const topH = size * 0.12;
+
+      ctx.beginPath();
+      ctx.moveTo(topX + radius * 0.5, topY);
+      ctx.lineTo(topX + topW - radius * 0.5, topY);
+      ctx.quadraticCurveTo(topX + topW, topY, topX + topW, topY + radius * 0.5);
+      ctx.lineTo(topX + topW, topY + topH);
+      ctx.lineTo(topX, topY + topH);
+      ctx.lineTo(topX, topY + radius * 0.5);
+      ctx.quadraticCurveTo(topX, topY, topX + radius * 0.5, topY);
+      ctx.closePath();
+      ctx.fill();
+
+      // 镜头（圆形）
+      const lensX = size * 0.5;
+      const lensY = size * 0.57;
+      const lensR = size * 0.15;
+
+      ctx.beginPath();
+      ctx.arc(lensX, lensY, lensR, 0, Math.PI * 2);
+      ctx.fillStyle = '#764ba2';
+      ctx.fill();
+
+      // 镜头内圈
+      ctx.beginPath();
+      ctx.arc(lensX, lensY, lensR * 0.6, 0, Math.PI * 2);
+      ctx.fillStyle = '#667eea';
+      ctx.fill();
+
+      // 闪光灯
+      if (size >= 48) {
+        ctx.fillStyle = 'white';
+        ctx.beginPath();
+        ctx.arc(size * 0.75, size * 0.42, size * 0.04, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 下载图标函数
+    function downloadIcon(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const url = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = url;
+      link.click();
+    }
+
+    // 页面加载时绘制所有图标
+    window.onload = function() {
+      drawIcon(document.getElementById('icon16'));
+      drawIcon(document.getElementById('icon48'));
+      drawIcon(document.getElementById('icon128'));
+    };
+  </script>
+</body>
+</html>
